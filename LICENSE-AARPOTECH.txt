@@ -1,0 +1,22 @@
+AARPOTECH LICENSE
+=================
+
+The AARPO Injection Fund's own code - the panel, the controller
+(fund.py), the wallet generator (fund_wallet.py), the house updater
+(house_updater.py), the invite texts, and this design record - is the
+property of AARPOTECH (Rick, licensor and owner).
+
+Buyers of this program receive its full readable source with their
+purchase: no black boxes, nothing minified or hidden away. The code is
+not public. Access is exactly three ways: (1) people who buy the
+program, (2) ADMINISTRATION - and Rick IS administration, (3) the
+program itself.
+
+Third-party components keep their own licenses:
+  - XMRig (the hashing engine) is free software under the GNU General
+    Public License v3. Its full license text rides in this package as
+    licenses-XMRig-GPLv3.txt, and its source is available from its
+    makers at https://github.com/xmrig/xmrig
+
+AARPOTECH - A-A-R-P-O Technologies
+"We're leading the way."
