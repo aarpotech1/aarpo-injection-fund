@@ -1,0 +1,24 @@
+ESSENCE BROWSER PLACEMENT - AARPO INJECTION FUND
+Prepared Dec 23, 2026. Placement executes on the Captain's word, once
+she stands. Nothing in the live Essence Browser build has been changed.
+
+WHAT IS PREPARED
+  essence-home/fund-home.html - her home panel for the browser: the
+  deal in brief, the printed split, and her two doors (her panel, and
+  minting an invite cookie). It is a complete standalone page in the
+  house style.
+
+HOW SHE PLUGS IN (WHEN THE CAPTAIN SAYS THE WORD)
+  1. Her home page is added to the Essence Browser build beside the
+     other house programs, and a tile for the AARPO INJECTION FUND is
+     added to the browser's index/home grid, linking to it - the same
+     way the other house programs are reached.
+  2. Her buttons point at her controller on the same machine
+     (http://127.0.0.1:8737/), which serves her full panel. The browser
+     stays the doorway; the fund stays the program. No data is stored
+     in the browser - her numbers live in her own log, per house law.
+  3. The Essence Browser master on file at build time:
+     ~/workspace/your_files/the-essence-browser/the-essence-browser.html
+     (2.0 build). The tile goes into that master by the same edit road
+     as every other browser change, and is verified scoped - only the
+     tile and her home page - when placed.

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AARPO Injection Fund</title>
+<style>
+  :root{
+    --bg:#0b0e11; --panel:#14181d; --panel2:#1a2027; --line:#2b333c;
+    --text:#d7dee6; --dim:#8b98a5; --amber:#ffb347; --green:#39d353;
+    --yellow:#e3b341; --red:#f85149; --cyan:#58c4dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+         padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:19px;margin:0;letter-spacing:2px;color:var(--amber)}
+  header .sub{color:var(--dim);font-size:12px;letter-spacing:1px}
+  .pill{margin-left:auto;padding:5px 12px;border:1px solid var(--line);
+        border-radius:20px;font-size:12px;letter-spacing:1px}
+  .pill.live{color:var(--green);border-color:var(--green)}
+  .pill.idle{color:var(--yellow);border-color:var(--yellow)}
+  main{max-width:960px;margin:0 auto;padding:18px}
+  .view{display:none}
+  .view.on{display:block}
+  h2{font-size:16px;letter-spacing:2px;color:var(--amber);margin:4px 0 12px}
+  h3{font-size:13px;letter-spacing:2px;color:var(--cyan);margin:18px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  button.win{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    padding:18px 14px;text-align:left;cursor:pointer;border-radius:8px;font:inherit}
+  button.win:hover{border-color:var(--amber)}
+  button.win .t{font-size:16px;letter-spacing:2px;color:var(--amber);display:block}
+  button.win .d{font-size:12px;color:var(--dim);display:block;margin-top:6px;line-height:1.5}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .bar button,.tabs button{background:var(--panel2);border:1px solid var(--line);
+    color:var(--text);padding:8px 14px;cursor:pointer;border-radius:6px;font:inherit;
+    font-size:13px;letter-spacing:1px}
+  .bar button:hover,.tabs button:hover{border-color:var(--amber)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs button.on{border-color:var(--cyan);color:var(--cyan)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+        padding:14px;margin-bottom:14px}
+  .big{font-size:30px;color:var(--green)}
+  .kv{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;font-size:14px}
+  .kv .k{color:var(--dim)}
+  canvas{width:100%;height:140px;background:#0d1117;border:1px solid var(--line);
+         border-radius:6px}
+  .meter{height:16px;background:#0d1117;border:1px solid var(--line);
+         border-radius:8px;overflow:hidden;margin:8px 0 4px}
+  .meter>i{display:block;height:100%;width:0%;background:var(--green);
+           transition:width .5s}
+  .meter>i.y{background:var(--yellow)} .meter>i.r{background:var(--red)}
+  .mlabel{font-size:11px;color:var(--dim);letter-spacing:1px}
+  .honest{border-left:3px solid var(--yellow);padding:8px 12px;background:#171408;
+          font-size:13px;line-height:1.6;margin:10px 0}
+  .plain{line-height:1.65;font-size:14px}
+  .plain b{color:var(--amber)}
+  input[type=text]{width:100%;background:#0d1117;border:1px solid var(--line);
+    color:var(--text);padding:10px;border-radius:6px;font:inherit;font-size:13px}
+  pre{background:#0d1117;border:1px solid var(--line);border-radius:6px;
+      padding:12px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;
+      max-height:340px;overflow:auto}
+  .addr{word-break:break-all;color:var(--cyan);font-size:13px}
+  .logline{font-size:12px;border-bottom:1px solid var(--line);padding:5px 0;
+           word-break:break-word}
+  .logline .ts{color:var(--dim)}
+  .foot{color:var(--dim);font-size:12px;text-align:center;padding:18px;line-height:1.7}
+  .threadrow{display:grid;grid-template-columns:90px 1fr 90px;gap:10px;
+             align-items:center;margin:6px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AARPO INJECTION FUND</h1>
+    <div class="sub">THE MINER IS THE FUND &middot; AARPOTECH &middot; MINES ONLY WHERE THE OWNER INSTALLED HER</div>
+  </div>
+  <div class="pill idle" id="pill">STANDBY</div>
+</header>
+<main>
+
+<!-- ============================== INDEX ============================== -->
+<section class="view on" id="view-index">
+  <h2>INDEX — EVERY FUNCTION HER OWN WINDOW</h2>
+  <div class="grid">
+    <button class="win" data-go="miner"><span class="t">MINER</span>
+      <span class="d">Hashrate graph, engine, threads — her own load meters.</span></button>
+    <button class="win" data-go="pool"><span class="t">POOL</span>
+      <span class="d">MoneroOcean connection and earnings — the pool's real numbers only.</span></button>
+    <button class="win" data-go="wallet"><span class="t">WALLET</span>
+      <span class="d">Her address, and the safety rules that guard the keys.</span></button>
+    <button class="win" data-go="payout"><span class="t">PAYOUT</span>
+      <span class="d">The road out: swap to Bitcoin, then Cash App or PayPal.</span></button>
+    <button class="win" data-go="invite"><span class="t">INVITE</span>
+      <span class="d">Mint an invitation cookie. The cookie knocks — it does not walk in.</span></button>
+    <button class="win" data-go="log"><span class="t">LOG</span>
+      <span class="d">Her own data log, and the band measured the BT way.</span></button>
+    <button class="win" data-go="settings"><span class="t">SETTINGS</span>
+      <span class="d">Engine, sound, updates, licenses — everything named in the open.</span></button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>THE DEAL, IN PLAIN WORDS</h3>
+    <p class="plain">This program mines <b>Monero</b> on this machine's CPU — the one
+    coin built to be mined on ordinary computers. Bitcoin itself cannot be mined
+    on a home machine anymore; warehouse ASICs own that road. What she earns is
+    converted to <b>Bitcoin</b> and lands in the owner's <b>Cash App</b> (or PayPal).
+    One home machine earns <b>cents a day</b>, and at Michigan power rates she can
+    run at a small loss on electricity alone. That is stated here, on purpose,
+    before anything else: <b>this fund is real, and it is small.</b> Nothing on
+    any screen of this panel is ever dressed up.</p>
+    <p class="plain">She mines to <b>her owner's own wallet</b>. The fund takes a
+    <b>1% cut</b> — 1 minute in every 100 mines to the fund — and the engine's
+    makers take their own built-in 1%. The whole split is printed on the
+    Settings screen and on every invitation cookie. Nothing stacks silently.</p>
+  </div>
+</section>
+
+<!-- ============================== MINER ============================== -->
+<section class="view" id="view-miner">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>MINER</h2>
+  <div class="tabs">
+    <button data-tab="miner" data-sub="hashrate" class="on">HASHRATE</button>
+    <button data-tab="miner" data-sub="engine">ENGINE</button>
+    <button data-tab="miner" data-sub="threads">THREADS</button>
+  </div>
+
+  <div class="subview" id="miner-hashrate">
+    <div class="card">
+      <div class="mlabel">HASHRATE — REAL, FROM THE ENGINE (H/s)</div>
+      <div class="big" id="hr-now">—</div>
+      <canvas id="graph-hr" width="880" height="140"></canvas>
+      <div class="meter"><i id="meter-engine"></i></div>
+      <div class="mlabel">ENGINE LOAD — NOW vs HER BEST THIS SESSION (GREEN STEADY · YELLOW WORKING · RED FLAT-OUT)</div>
+      <div class="kv" style="margin-top:10px">
+        <span class="k">10-second</span><span id="hr-10">—</span>
+        <span class="k">60-second</span><span id="hr-60">—</span>
+        <span class="k">15-minute</span><span id="hr-15">—</span>
+        <span class="k">Best this session</span><span id="hr-best">—</span>
+        <span class="k">Hashes total</span><span id="hr-total">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="subview" id="miner-engine" style="display:none">
+    <div class="card">
+      <h3>THE ENGINE UNDER THE HOOD</h3>
+      <p class="plain">Hashing engine: <b>XMRig 6.27.0</b> (RandomX), free software
+      under the <b>GPLv3</b>. Its license text and source notice ride inside this
+      package. Our panel, controller and updater are house code under the
+      AARPOTECH license; the engine keeps its own.</p>
+      <p class="plain">Engine dev donate: <b>1%</b> — XMRig's own built-in default,
+      set openly in our config (<i>donate-level: 1</i>) and named right here.
+      It is never hidden and we never raised it. One minute in every hundred,
+      the engine mines for its own makers. That is the deal the free shelf
+      offers, and it is stated before you run her, not after.</p>
+      <div class="kv">
+        <span class="k">Algorithm</span><span>RandomX (rx/0) — CPU by design</span>
+        <span class="k">Engine state</span><span id="eng-state">—</span>
+        <span class="k">Mining to, right now</span><span id="eng-to">—</span>
+        <span class="k">Current difficulty</span><span id="eng-diff">—</span>
+        <span class="k">This session</span><span id="eng-session">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="subview" id="miner-threads" style="display:none">
+    <div class="card">
+      <h3>THREADS — EACH WITH HER OWN METER</h3>
+      <div id="thread-list"><p class="plain">No thread data yet — the engine is not reporting. Nothing invented to fill the space.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== POOL ============================== -->
+<section class="view" id="view-pool">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>POOL — MONEROOCEAN</h2>
+  <div class="tabs">
+    <button data-tab="pool" data-sub="connection" class="on">CONNECTION</button>
+    <button data-tab="pool" data-sub="earnings">EARNINGS</button>
+  </div>
+
+  <div class="subview" id="pool-connection">
+    <div class="card">
+      <div class="kv">
+        <span class="k">Pool</span><span>MoneroOcean — gulf.moneroocean.stream:10128</span>
+        <span class="k">Pool fee</span><span>0% (PPLNS)</span>
+        <span class="k">Minimum payout</span><span>0.003 XMR</span>
+        <span class="k">Sign-up</span><span>None — the wallet address is the account</span>
+        <span class="k">Pool ping</span><span id="pool-ping">—</span>
+        <span class="k">Connected for</span><span id="pool-up">—</span>
+        <span class="k">Shares accepted</span><span id="pool-shares">—</span>
+      </div>
+      <canvas id="graph-ping" width="880" height="140" style="margin-top:12px"></canvas>
+      <div class="meter"><i id="meter-ping"></i></div>
+      <div class="mlabel">POOL PING LOAD — vs 300 ms (GREEN CLOSE · RED FAR)</div>
+    </div>
+  </div>
+
+  <div class="subview" id="pool-earnings" style="display:none">
+    <div class="card">
+      <h3>HER REAL FIGURES, FROM THE POOL ITSELF</h3>
+      <div class="kv">
+        <span class="k">Pool-reported hash</span><span id="earn-hash">—</span>
+        <span class="k">Due (unpaid balance)</span><span id="earn-due">—</span>
+        <span class="k">Paid to date</span><span id="earn-paid">—</span>
+      </div>
+      <p class="plain" id="earn-note">If these read "—", the pool's stats have not
+      answered yet. The panel would rather show a dash than a guess.</p>
+    </div>
+    <div class="card">
+      <h3>HONEST NUMBERS — ESTIMATES, LABELED</h3>
+      <div class="honest">
+        ESTIMATE (Dec 23, 2026; sources in the design record): Monero &asymp; $374.
+        A desktop hashing &asymp;10 kH/s earns &asymp;0.00065 XMR/day &asymp; <b>$0.24/day
+        gross</b>. Michigan electricity &asymp; 22&cent;/kWh; a desktop adding &asymp;90 W
+        burns &asymp;$0.48/day — <b>a small net loss on power alone</b> for an
+        always-on machine at Michigan rates, unless she was already on.
+        First pool payout (0.003 XMR &asymp; $1.12) takes one mid desktop running
+        24/7 roughly <b>5 days</b>; first dollar in Cash App, about <b>a week</b>.
+        A phone earns effectively nothing and pays for it in heat and battery.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== WALLET ============================== -->
+<section class="view" id="view-wallet">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>WALLET</h2>
+  <div class="tabs">
+    <button data-tab="wallet" data-sub="address" class="on">ADDRESS</button>
+    <button data-tab="wallet" data-sub="safety">SAFETY</button>
+  </div>
+  <div class="subview" id="wallet-address">
+    <div class="card">
+      <div class="kv">
+        <span class="k">Which wallet</span><span id="wal-label">—</span>
+      </div>
+      <h3>HER MONERO ADDRESS (PUBLIC — SAFE TO SHARE)</h3>
+      <p class="addr" id="wal-addr">—</p>
+      <p class="plain">The pool pays this address. There is no pool account and no
+      password: the address <i>is</i> the account.</p>
+    </div>
+  </div>
+  <div class="subview" id="wallet-safety" style="display:none">
+    <div class="card">
+      <h3>SAFETY — READ BEFORE ANYTHING ELSE</h3>
+      <p class="plain">The wallet was <b>generated on this machine</b> at first run.
+      Its secret keys live in one file in the fund-data folder, readable only by
+      the owner. <b>The keys never leave this machine</b> — not in this package,
+      not in the house repo, not in any chat. Whoever holds that file holds the
+      coin, so: keep a paper copy of the address and keys somewhere safe, and
+      never send the wallet file to anyone, for any reason. AARPOTECH will never
+      ask for it. There is no recovery and no undo — that is what owning your
+      own bank means.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAYOUT ============================== -->
+<section class="view" id="view-payout">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>PAYOUT — THE ROAD OUT</h2>
+  <div class="tabs">
+    <button data-tab="payout" data-sub="cashapp" class="on">CASH APP ROAD</button>
+    <button data-tab="payout" data-sub="paypal">PAYPAL ROAD</button>
+    <button data-tab="payout" data-sub="swap">SWAP ROAD</button>
+  </div>
+
+  <div class="subview" id="payout-cashapp">
+    <div class="card">
+      <h3>PRIMARY ROAD — CASH APP (BITCOIN ACCOUNT ALREADY THERE)</h3>
+      <p class="plain">1. The pool pays Monero to her wallet (minimum 0.003 XMR).<br>
+      2. Swap the Monero to Bitcoin on the Swap Road.<br>
+      3. In Cash App: Money tab &rarr; Bitcoin &rarr; <b>Deposit Bitcoin</b> — copy the
+      address it shows <i>that day</i>. <b>Cash App changes the deposit address
+      after every deposit</b>, so a saved address goes stale: always take a fresh
+      one at payout time.<br>
+      4. Send the Bitcoin to that fresh address. Cash App takes deposits up to
+      $10,000 per 7 days; confirmations can take hours.<br>
+      5. Sell inside Cash App if dollars are what you want.</p>
+      <h3>FRESH DEPOSIT ADDRESS — TYPED BY YOU, AT PAYOUT TIME</h3>
+      <input type="text" id="cashapp-addr" placeholder="Paste today's fresh Cash App Bitcoin deposit address here — this box is never stored">
+      <p class="plain" style="color:var(--dim)">This box forgets the moment you close
+      the window. That is deliberate: a stored Cash App address is a wrong address
+      waiting to happen.</p>
+    </div>
+  </div>
+
+  <div class="subview" id="payout-paypal" style="display:none">
+    <div class="card">
+      <h3>SECOND ROAD — PAYPAL</h3>
+      <p class="plain">1. Pool pays Monero &rarr; swap to Bitcoin (Swap Road).<br>
+      2. In PayPal: Finances &rarr; crypto &rarr; Transfer &rarr; <b>Receive</b> &rarr; Bitcoin —
+      PayPal shows a receive address (a fresh one is generated each time).<br>
+      3. Send the Bitcoin there. Receiving is free on PayPal's side; the sending
+      side pays the network fee. PayPal's minimum for sending crypto back OUT is
+      0.001 BTC.<br>
+      4. Sell inside PayPal into your PayPal balance if dollars are what you want.</p>
+    </div>
+  </div>
+
+  <div class="subview" id="payout-swap" style="display:none">
+    <div class="card">
+      <h3>THE SWAP — MONERO TO BITCOIN, IN YOUR OWN ACCOUNTS</h3>
+      <p class="plain">The fund does not hold accounts for you and never touches
+      this step. You carry the coin across, in your own name, at payout time:</p>
+      <p class="plain"><b>FixedFloat</b> — swaps XMR both ways, minimum &asymp;$1,
+      fee 0.5% floating / 1% fixed. <b>Flags, stated plain:</b> one comparison
+      source says it may not serve US users, and it suffered breaches in 2024.
+      Check both before trusting it with more than dust.<br><br>
+      <b>ChangeNOW</b> — US use requires an account and identity verification
+      (KYC) under its Pro terms; published minimums conflict between sources
+      (&asymp;$2 equivalent in one table, 0.1 XMR in another). <b>Verify the
+      minimum at the time of use</b>, never from memory — including this page.</p>
+      <div class="honest">Whichever road you use: send a small test amount first,
+      confirm it lands, then send the rest. Crypto transfers cannot be reversed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== INVITE ============================== -->
+<section class="view" id="view-invite">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>INVITE — THE COOKIE THAT KNOCKS</h2>
+  <div class="card">
+    <p class="plain">Mint an <b>invitation cookie</b>: a small file that carries the
+    deal in plain words to another machine. <b>The cookie knocks — it does not
+    walk in.</b> Opening it only shows the offer. Joining is the other machine's
+    owner's own knowing act, on their own machine, by their own hand. Nothing
+    auto-installs. Nothing hides. Nothing propagates itself.</p>
+    <h3>THE TERM — RULED BY THE CAPTAIN, DEC 23, 2026</h3>
+    <p class="plain">Machines mine to their <b>owner's own wallet</b>; the fund takes
+    a <b>1% cut</b> — 1 minute in 100. "One percent — small and easy to say yes to."
+    The line below is the ruled term; it rides in every cookie, with the whole
+    split printed under it:</p>
+    <input type="text" id="invite-term" value="its OWN owner's wallet - with the fund's 1% cut (1 minute in 100) to the AARPO Injection Fund, printed in full below">
+    <div class="bar" style="margin-top:14px">
+      <button id="mint-btn">MINT INVITE COOKIE</button>
+    </div>
+    <pre id="invite-preview">The cookie's wording will appear here when minted.</pre>
+  </div>
+</section>
+
+<!-- ============================== LOG ============================== -->
+<section class="view" id="view-log">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>LOG</h2>
+  <div class="tabs">
+    <button data-tab="log" data-sub="data" class="on">DATA LOG</button>
+    <button data-tab="log" data-sub="session">SESSION</button>
+  </div>
+  <div class="subview" id="log-data">
+    <div class="card">
+      <h3>HER OWN DATA LOG — WRITTEN AS SHE WORKS</h3>
+      <div id="log-lines"><p class="plain">No log yet — the controller has not written one. Nothing invented to fill the space.</p></div>
+    </div>
+  </div>
+  <div class="subview" id="log-session" style="display:none">
+    <div class="card">
+      <h3>THE BAND, MEASURED THE BT WAY</h3>
+      <div class="kv">
+        <span class="k">Ping leg (connect to pool)</span><span id="band-ping">—</span>
+        <span class="k">Receive leg (pool stats fetch)</span><span id="band-fetch">—</span>
+        <span class="k">Session started</span><span id="sess-start">—</span>
+        <span class="k">Status updated</span><span id="sess-upd">—</span>
+      </div>
+      <p class="plain">Send and receive, timed both ways — the same band the
+      installs ride, and the installs are metered on it too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SETTINGS ============================== -->
+<section class="view" id="view-settings">
+  <div class="bar"><button data-go="index">&larr; INDEX</button></div>
+  <h2>SETTINGS</h2>
+  <div class="tabs">
+    <button data-tab="settings" data-sub="engine" class="on">ENGINE</button>
+    <button data-tab="settings" data-sub="sound">SOUND</button>
+    <button data-tab="settings" data-sub="updates">UPDATES</button>
+    <button data-tab="settings" data-sub="licenses">LICENSES</button>
+  </div>
+
+  <div class="subview" id="settings-engine">
+    <div class="card">
+      <div class="kv">
+        <span class="k">Engine</span><span>XMRig 6.27.0 (GPLv3) — RandomX</span>
+        <span class="k">Engine dev donate</span><span>1% — XMRig's own default, set openly in config, named here. Never hidden.</span>
+        <span class="k">Fund cut</span><span>1% — 1 minute in every 100 mines to the fund's wallet. The Captain's ruling, Dec 23, 2026. State: <span id="set-cut">—</span></span>
+        <span class="k">Pool</span><span>MoneroOcean, 0% fee, min payout 0.003 XMR</span>
+        <span class="k">Panel code</span><span>House code — Python stdlib + this page</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>THE SPLIT, IN PLAIN WORDS — PRINTED ON EVERY COOKIE</h3>
+      <p class="plain">Of every 100 minutes your machine mines:<br>
+      &nbsp;&nbsp;99 minutes mine to <b>your own wallet</b>.<br>
+      &nbsp;&nbsp;1 minute mines to the <b>AARPO Injection Fund</b> — the fund's 1% cut.<br>
+      &nbsp;&nbsp;The engine's makers take their own <b>built-in 1%</b> of mining time, on all minutes.<br>
+      Of everything your machine earns: <b>about 98% is yours, about 1% goes to
+      the fund, about 1% goes to the engine's makers. Total taken: about 2%.</b>
+      Every slice is named here. Nothing stacks silently.</p>
+    </div>
+  </div>
+
+  <div class="subview" id="settings-sound" style="display:none">
+    <div class="card">
+      <h3>SOUND — EVERY BUTTON, AND THE ROOM BEHIND HER</h3>
+      <div class="bar">
+        <button id="snd-clicks">CLICKS: ON</button>
+        <button id="snd-amb">AMBIENCE: OFF</button>
+      </div>
+      <p class="plain">Clicks sound on every press. The ambience is a low room hum
+      behind the panel, on its own switch, off until you turn it on.</p>
+    </div>
+  </div>
+
+  <div class="subview" id="settings-updates" style="display:none">
+    <div class="card">
+      <h3>UPDATES — FROM THE HOUSE, THE HOUSE WAY</h3>
+      <p class="plain">She arrives as a <b>micro install</b>. Every update piece is
+      pulled <b>only from the house</b> (the private aarpotech1/aarpo-injection-fund
+      repo), in <b>1 MB chunks</b>, paced slower on purpose, each chunk
+      <b>SHA-256-verified as it lands</b> — a falsified piece is refused and
+      re-fetched. Our own house updater executable carries them. She builds a
+      layer, verifies it, <b>purges the staging</b>, then builds the next. The
+      install carries its <b>own peak meter reading the transfer band itself</b>
+      — ping and send/receive timed both ways, the BT way. Teleported, not
+      delivered.</p>
+    </div>
+  </div>
+
+  <div class="subview" id="settings-licenses" style="display:none">
+    <div class="card">
+      <h3>LICENSES</h3>
+      <p class="plain"><b>Our code</b> (panel, controller, wallet, updater, invite)
+      is under the <b>AARPOTECH license</b> — AARPOTECH / Rick, licensor and owner;
+      the full text rides in this package (LICENSE-AARPOTECH.txt). Buyers receive
+      the full readable source with the program — no black boxes.<br><br>
+      <b>XMRig</b> is free software under the <b>GNU GPL v3</b>; its full license
+      text rides in this package (licenses-XMRig-GPLv3.txt) and its source is
+      available from its makers. The engine keeps its own license; ours covers
+      only our code.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="foot">AARPO INJECTION FUND &middot; AARPOTECH &middot; She mines only where her owner installed her.<br>
+On a phone she earns effectively nothing — stated plain, like everything else here.</div>
+
+<script>
+"use strict";
+/* ---------------- sound: a click for every press, ambience on its own switch */
+var AC=null, ambOsc=null, clicksOn=true, ambOn=false;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function click(){ if(!clicksOn||!ac())return; var o=AC.createOscillator(),g=AC.createGain();
+  o.type="square"; o.frequency.value=1240; g.gain.setValueAtTime(0.04,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.07);
+  o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+0.08); }
+function ambience(on){ if(!ac())return;
+  if(on&&!ambOsc){ ambOsc=AC.createOscillator(); var g=AC.createGain();
+    ambOsc.type="sine"; ambOsc.frequency.value=58; g.gain.value=0.015;
+    ambOsc.connect(g); g.connect(AC.destination); ambOsc.start(); ambOsc._g=g; }
+  if(!on&&ambOsc){ try{ambOsc.stop();}catch(e){} ambOsc=null; } }
+
+/* ---------------- navigation: index -> menus -> sub-menus -> windows */
+function go(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on");});
+  document.getElementById("view-"+name).classList.add("on");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){ click(); go(b.getAttribute("data-go")); });
+});
+document.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){
+    click();
+    var win=b.getAttribute("data-tab"), sub=b.getAttribute("data-sub");
+    document.querySelectorAll('#view-'+win+' .tabs button').forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    document.querySelectorAll('#view-'+win+' .subview').forEach(function(s){s.style.display="none";});
+    document.getElementById(win+"-"+sub).style.display="block";
+  });
+});
+document.getElementById("snd-clicks").addEventListener("click",function(){
+  clicksOn=!clicksOn; this.textContent="CLICKS: "+(clicksOn?"ON":"OFF"); click(); });
+document.getElementById("snd-amb").addEventListener("click",function(){
+  ambOn=!ambOn; ambience(ambOn); this.textContent="AMBIENCE: "+(ambOn?"ON":"OFF"); click(); });
+
+/* ---------------- graphs + meters: real data or an honest flat line */
+function drawGraph(cv, series, color, label){
+  var ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle="#22303c"; ctx.lineWidth=1;
+  for(var i=1;i<5;i++){ ctx.beginPath(); ctx.moveTo(0,H*i/5); ctx.lineTo(W,H*i/5); ctx.stroke(); }
+  if(!series.length){
+    ctx.fillStyle="#8b98a5"; ctx.font="14px monospace";
+    ctx.fillText("NO DATA — NOTHING INVENTED", 16, H/2);
+    return;
+  }
+  var max=Math.max.apply(null,series)*1.15||1;
+  ctx.strokeStyle=color; ctx.lineWidth=2; ctx.beginPath();
+  series.forEach(function(v,i){
+    var x=i/(Math.max(series.length-1,1))* (W-8)+4, y=H-6-(v/max)*(H-14);
+    if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  ctx.fillStyle="#8b98a5"; ctx.font="12px monospace";
+  ctx.fillText(label+"  peak "+Math.round(max/1.15), 10, 16);
+}
+function setMeter(id, frac){
+  var el=document.getElementById(id); if(!el)return;
+  frac=Math.max(0,Math.min(1,frac||0));
+  el.style.width=(frac*100).toFixed(0)+"%";
+  el.className=frac>=0.85?"r":(frac>=0.6?"y":"");
+}
+function fmt(n, d){ if(n===null||n===undefined) return "—";
+  return Number(n).toLocaleString("en-US",{maximumFractionDigits:(d||0)}); }
+function xmr(atomic){ if(atomic===null||atomic===undefined) return "—";
+  return (Number(atomic)/1e12).toFixed(6)+" XMR"; }
+
+var hrHist=[], pingHist=[];
+function poll(){
+  fetch("status.json?"+Date.now()).then(function(r){ return r.json(); }).then(function(s){
+    var fresh = s.updated_at && (Date.now()-new Date(s.updated_at).getTime() < 30000);
+    var pill=document.getElementById("pill");
+    if(s.engine_running&&fresh){ pill.textContent="MINING — LIVE"; pill.className="pill live"; }
+    else { pill.textContent="STANDBY — ENGINE NOT REPORTING"; pill.className="pill idle"; }
+    var hr=s.hashrate||{};
+    document.getElementById("hr-now").textContent = hr.s60!=null ? fmt(hr.s60,0)+" H/s" : "—";
+    document.getElementById("hr-10").textContent = fmt(hr.s10,0);
+    document.getElementById("hr-60").textContent = fmt(hr.s60,0);
+    document.getElementById("hr-15").textContent = fmt(hr.m15,0);
+    document.getElementById("hr-best").textContent = fmt(hr.highest,0);
+    document.getElementById("hr-total").textContent = fmt(s.hashes_total,0);
+    document.getElementById("eng-state").textContent = s.engine_running?"RUNNING":"NOT RUNNING";
+    var fc=s.fund_cut||{};
+    document.getElementById("eng-to").textContent =
+      s.mining_to==="fund" ? "THE FUND'S WALLET — her 1% cut minute" :
+      s.mining_to==="owner" ? "THE OWNER'S WALLET" : "—";
+    document.getElementById("eng-session").textContent =
+      (fc.owner_seconds!=null)? fmt(fc.owner_seconds,0)+" s to the owner · "+fmt(fc.fund_seconds_done,0)+" s to the fund" : "—";
+    document.getElementById("set-cut").textContent =
+      fc.armed? "ARMED — 1 minute in "+fmt((fc.cycle_seconds||6000)/60,0)+" mines to the fund" :
+                "NOT ARMED — no fund address set; she mines 100% to the owner, stated plainly";
+    document.getElementById("eng-diff").textContent = fmt(s.difficulty,0);
+    if(hr.s60!=null){ hrHist.push(hr.s60); if(hrHist.length>90)hrHist.shift(); }
+    drawGraph(document.getElementById("graph-hr"), hrHist, "#39d353", "HASHRATE H/s");
+    setMeter("meter-engine", (hr.s60!=null&&hr.highest)? hr.s60/hr.highest : 0);
+    document.getElementById("pool-ping").textContent = s.pool_ping_ms!=null? fmt(s.pool_ping_ms,0)+" ms":"—";
+    document.getElementById("pool-up").textContent = s.pool_uptime_s!=null? fmt(s.pool_uptime_s,0)+" s":"—";
+    document.getElementById("pool-shares").textContent =
+      (s.shares_good!=null)? s.shares_good+" of "+s.shares_total+" accepted" : "—";
+    if(s.pool_ping_ms!=null){ pingHist.push(s.pool_ping_ms); if(pingHist.length>90)pingHist.shift(); }
+    drawGraph(document.getElementById("graph-ping"), pingHist, "#58c4dc", "POOL PING ms");
+    setMeter("meter-ping", s.pool_ping_ms!=null? s.pool_ping_ms/300 : 0);
+    var ps=s.pool_stats;
+    if(ps){
+      document.getElementById("earn-hash").textContent = ps.hash!=null? fmt(ps.hash,0)+" H/s":"—";
+      document.getElementById("earn-due").textContent = xmr(ps.amtDue);
+      document.getElementById("earn-paid").textContent = xmr(ps.amtPaid);
+      document.getElementById("earn-note").textContent =
+        "Read from MoneroOcean's own stats for this wallet address — the pool's figures, not ours.";
+    }
+    document.getElementById("wal-label").textContent = s.wallet_label||"—";
+    document.getElementById("wal-addr").textContent = s.wallet_address||"—";
+    var b=s.band||{};
+    document.getElementById("band-ping").textContent = b.ping_ms!=null? fmt(b.ping_ms,1)+" ms (TCP connect — application-level, stated as such)":"—";
+    document.getElementById("band-fetch").textContent = b.fetch_ms!=null? fmt(b.fetch_ms,1)+" ms":"—";
+    document.getElementById("sess-start").textContent = s.started_at||"—";
+    document.getElementById("sess-upd").textContent = s.updated_at||"—";
+    var tl=document.getElementById("thread-list");
+    if(s.threads&&s.threads.length){
+      tl.innerHTML="";
+      var tmax=Math.max.apply(null,s.threads.map(function(t){return t.hashrate||0;}))||1;
+      s.threads.forEach(function(t,i){
+        var row=document.createElement("div"); row.className="threadrow";
+        row.innerHTML="<span>THREAD "+(i+1)+"</span>";
+        var m=document.createElement("div"); m.className="meter";
+        var fill=document.createElement("i");
+        var f=(t.hashrate||0)/tmax; fill.style.width=(f*100)+"%";
+        fill.className=f>=0.85?"r":(f>=0.6?"y":"");
+        m.appendChild(fill); row.appendChild(m);
+        var v=document.createElement("span"); v.textContent=fmt(t.hashrate,0)+" H/s";
+        row.appendChild(v); tl.appendChild(row);
+      });
+    }
+  }).catch(function(){
+    var pill=document.getElementById("pill");
+    pill.textContent="PANEL ONLY — CONTROLLER NOT RUNNING"; pill.className="pill idle";
+    drawGraph(document.getElementById("graph-hr"), [], "#39d353", "HASHRATE H/s");
+    drawGraph(document.getElementById("graph-ping"), [], "#58c4dc", "POOL PING ms");
+  });
+  fetch("logtail.json?"+Date.now()).then(function(r){return r.json();}).then(function(lines){
+    var box=document.getElementById("log-lines");
+    if(lines&&lines.length){
+      box.innerHTML="";
+      lines.slice().reverse().forEach(function(rec){
+        var d=document.createElement("div"); d.className="logline";
+        d.innerHTML='<span class="ts"></span> <b></b> ';
+        d.querySelector(".ts").textContent=rec.ts;
+        d.querySelector("b").textContent=rec.kind;
+        d.appendChild(document.createTextNode(JSON.stringify(rec.detail)));
+        box.appendChild(d);
+      });
+    }
+  }).catch(function(){});
+}
+poll(); setInterval(poll, 3000);
+
+/* ---------------- invite: mint the cookie that knocks */
+var COOKIE_TEMPLATE =
+"AARPO INJECTION FUND - INVITATION COOKIE\n" +
+"From AARPOTECH. This cookie is an invitation, and only an invitation.\n" +
+"------------------------------------------------------------\n" +
+"WHAT IS BEING OFFERED\n" +
+"The AARPO Injection Fund is a small program that mines Monero on a\n" +
+"computer's CPU and converts what it earns to Bitcoin, paid to the\n" +
+"fund owner's Cash App (or PayPal). One home machine earns cents a\n" +
+"day. At Michigan power rates she can run at a small loss on\n" +
+"electricity alone. That is the whole deal, stated before anything\n" +
+"else: real, and small.\n\n" +
+"WHAT RUNNING HER DOES\n" +
+"- She uses your CPU to mine Monero through the MoneroOcean pool.\n" +
+"- She costs electricity - roughly $0.48/day for a desktop adding\n" +
+"  ~90 W at ~22 cents/kWh (estimate, Michigan, Dec 2026).\n" +
+"- She shows her real numbers on her own panel. Nothing is faked.\n" +
+"- You can stop her at any time, completely, by closing her.\n" +
+"  Nothing of hers stays running behind your back.\n\n" +
+"THE TERM OF THIS INVITATION\n" +
+"__TERM__\n\n" +
+"THE SPLIT, IN PLAIN WORDS\n" +
+"Of every 100 minutes your machine mines:\n" +
+"- 99 minutes mine to your own wallet.\n" +
+"- 1 minute mines to the AARPO Injection Fund - the fund's 1% cut.\n" +
+"- The engine's makers (XMRig, free software) take their own\n" +
+"  built-in 1% of mining time, on all minutes.\n" +
+"Of everything your machine earns: about 98% is yours, about 1%\n" +
+"goes to the fund, about 1% goes to the engine's makers.\n" +
+"Total taken: about 2%. Every slice is named here.\n" +
+"Nothing stacks silently.\n\n" +
+"HOW A MACHINE JOINS\n" +
+"By its owner's own hand, and no other way. The owner fetches the\n" +
+"micro-install from the house - the private GitHub repo\n" +
+"aarpotech1/aarpo-injection-fund - installs her knowingly, and\n" +
+"generates their own wallet on their own machine at first run.\n" +
+"This cookie does not install anything. It does not open anything.\n" +
+"It does not send anything back. It knocks. Walking through the\n" +
+"door is your act, on your machine, or it does not happen.\n\n" +
+"- AARPOTECH\n";
+document.getElementById("mint-btn").addEventListener("click", function(){
+  click();
+  var term=document.getElementById("invite-term").value.trim();
+  if(!term) term="A machine that joins this fund mines into: ______  (term not yet ruled - set by the Captain)";
+  var text=COOKIE_TEMPLATE.replace("__TERM__", "A machine that joins this fund mines into: "+term.replace(/^A machine that joins this fund mines into:\s*/,""));
+  document.getElementById("invite-preview").textContent=text;
+  var blob=new Blob([text],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="aarpo-invite.cookie";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>

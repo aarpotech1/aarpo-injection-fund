@@ -1,0 +1,45 @@
+{
+  "program": "AARPO Injection Fund",
+  "house_repo": "aarpotech1/aarpo-injection-fund",
+  "chunk_size": 1000000,
+  "note": "Pieces are pulled from the house only, in 1 MB chunks, paced, each SHA-256-verified as it lands. Build a layer, verify, purge.",
+  "layers": [
+    {
+      "name": "engine",
+      "assembled_name": "xmrig-6.27.0-linux-static-x64.tar.gz",
+      "assembled_size": 3931027,
+      "assembled_sha256": "1357440946eff0ee02042473c2da96b0543f88ba4e45d9abde62ec7eb428ccdb",
+      "chunks": [
+        {
+          "path": "update/engine/chunk-000",
+          "blob_sha": "3993ae9748d5e5f7e963be26f633e8f2db2f9a02",
+          "sha256": "28a5db641ce2bab360d66fdb50a231cb0876fac97a9746a1af9f377c28161d43",
+          "size": 1000000
+        },
+        {
+          "path": "update/engine/chunk-001",
+          "blob_sha": "58b27468beb790e4caa514d7a2c0be4de6372dd6",
+          "sha256": "b93f62f1fbcffd5d7f8db6bccbe72ae0bd8ac22b8085ff8cdedf5949eed20130",
+          "size": 1000000
+        },
+        {
+          "path": "update/engine/chunk-002",
+          "blob_sha": "914af354a9a367333a4a191f13bffeebb6af56d8",
+          "sha256": "79f3ea3dbae58ece89b260dbba2772bc30a7638f92585498001120d3b774803e",
+          "size": 1000000
+        },
+        {
+          "path": "update/engine/chunk-003",
+          "blob_sha": "d93c30360974df4ddf0a6413cf7f06cd797f17cb",
+          "sha256": "bb190748ae4acf86541884388b23ece732d2f61e93c9b5bcf3d233cd1beab3cd",
+          "size": 931027
+        }
+      ],
+      "install": {
+        "kind": "extract-binary",
+        "member": "xmrig-6.27.0/xmrig",
+        "dest": "engine/xmrig"
+      }
+    }
+  ]
+}

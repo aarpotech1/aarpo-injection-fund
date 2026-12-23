@@ -1,0 +1,43 @@
+================================================================================
+FIRST INSTALL - THE CAPTAIN'S OWN MACHINE, THE WELL-PAVED ROAD
+The first real install of the AARPO Injection Fund is the Captain's
+own machine, by the house road. These are his taps, in order.
+================================================================================
+
+THE ROAD
+  1. THE SEED. From the house repo (private, aarpotech1/aarpo-injection-fund),
+     take the micro-install seed: fund.py, fund_wallet.py,
+     house_updater.py, panel/, and update/manifest.json. That is all
+     that travels first - she is a micro install.
+  2. THE ENGINE, FROM THE HOUSE. Run:  python3 house_updater.py
+     She pulls the engine layer from the house repo only, in 1 MB
+     chunks, paced slower on purpose, each chunk SHA-256-verified as
+     it lands, with the install's own peak meter reading the band.
+     She builds the layer, verifies the whole, installs the engine,
+     and purges the staging. Nothing else is fetched from anywhere.
+  3. FIRST RUN - HIS WALLET IS BORN HERE. Run:  python3 fund.py
+     On this machine, and only here, she generates the Captain's
+     wallet into fund-data/OWNER-wallet.json (owner-only file).
+     The address prints on the screen. THIS WALLET IS THE FUND'S
+     WALLET. Paper-copy the address and the keys; the paper is the
+     backup. The keys never leave this machine.
+  4. ARM THE CUT FOR JOINING MACHINES. Copy the Captain's address -
+     the PUBLIC address only - into fund-data/FUND-address.txt.
+     From then on, every joining machine's 1 minute in 100 mines to
+     that address: home to the fund. (The address is public and safe
+     to share; the keys are neither.) The same address goes into the
+     house copy of the program when the Captain says the word, so
+     machines that join later carry it from birth.
+  5. HER PANEL. http://127.0.0.1:8737/ on this machine - check her
+     windows, her meters, her log. Mint the first real cookie from
+     her INVITE window when the Captain is ready to knock on doors.
+
+WHAT THE BENCH BUILD COULD NOT DO FOR HIM
+  The bench proof ran on labeled TEST wallets - an owner TEST wallet
+  and a fund TEST wallet - so the machinery (mining, the 1% switch,
+  the pool's acceptance) is proven end to end without ever touching
+  a real key. The Captain's real wallet does not exist until step 3
+  runs on his machine. That is deliberate, and it is the whole point
+  of the road: keys are born where they live.
+
+================================================================================
