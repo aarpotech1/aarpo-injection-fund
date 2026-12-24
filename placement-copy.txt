@@ -4,6 +4,13 @@ Prepared Dec 23, 2026. NOTHING IS PLACED. Every block waits for the
 Captain's word. The cookie link slot reads [COOKIE LINK] until the
 landing page is placed and has a real address - a slot is never
 filled with a guessed link.
+
+THE FINAL PLACEMENT SET - the Captain's ruling, Dec 23, 2026:
+  1. His own install first, on his own machine.
+  2. Her home in the Essence Browser.
+  3. Instagram.
+  4. The Aarpotech1 Facebook Page - the Page carries it.
+eBay is OUT of the placement set. There is no eBay block in this file.
 ================================================================================
 
 --------------------------------------------------------------------------------
@@ -45,27 +52,4 @@ cookie that knocks - it does not walk in. Link in bio. 🍪
 (Placement note: the bio link slot takes [COOKIE LINK] when the
 landing is placed - the link-in-bio road, per house practice.)
 
---------------------------------------------------------------------------------
-EBAY - store / about copy
---------------------------------------------------------------------------------
-⚠️ CHECK BEFORE PLACING - DO NOT ASSUME: eBay's rules restrict
-external links in listings and store pages (links generally must stay
-inside eBay's approved roads). Before ANY version of this copy is
-placed on eBay, the current eBay external-link policy must be read and
-the block adjusted to it - most likely the cookie link comes OUT and
-the copy points to the Aarpotech1 Page instead, which is eBay-safe.
-This block is written, waiting, and deliberately NOT cleared for eBay
-until that check is done and recorded.
-
-THE AARPO INJECTION FUND - AARPOTECH'S OWN MINER
-
-From the same bench as our Tricorder and Ghost Detector: a small
-program that mines Monero on your computer's CPU and converts it to
-Bitcoin for your own Cash App or PayPal. Mines to your own wallet:
-99 of every 100 minutes are yours, 1 minute is the fund's 1% cut,
-the engine's makers take their own 1% - about 98 / 1 / 1, printed in
-plain words on her face. Honest numbers: cents a day per machine,
-real pool figures only. Find the invitation cookie through the
-Aarpotech1 Page.
-
-================================================================================
+===============================================================================
