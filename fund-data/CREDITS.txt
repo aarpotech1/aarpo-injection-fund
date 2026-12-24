@@ -1,0 +1,27 @@
+CREDITS — THE AARPO INJECTION FUND
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (The Captain's acknowledgment law, Dec 23, 2026.)
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: her papers record this as the +0.1 Notes & Credits Update (no version number stood on her papers to bump).
+
+THE MAKERS
+  Captain Rick of AARPOTECH — design, direction, and the word on
+  every build. Sunny at the desk — build and papers. AARPOTECH's own
+  code rides under the license in this folder.
+
+THE ENGINE AND THE ROAD — NAMED WITH SOURCE AND LICENSE
+  XMRig 6.27.0 — the mining engine under her own panel; free software
+  under the GNU General Public License v3, by the XMRig developers
+  (licenses-XMRig-GPLv3.txt aboard).
+  Monero and RandomX — the coin and the proof-of-work her engine
+  speaks, by the Monero Project and its contributors.
+  MoneroOcean — the pool her road names (gulf.moneroocean.stream),
+  named in her papers as the road's first station.
+
+LANGUAGES & PLATFORMS — THANKED BY NAME
+  Python — the Python Software Foundation and the Python community
+  (python.org). Her core is written in Python.
+
+THE HOUSE'S OWN WORK
+  Her updater's good-package leg proven live (payload SHA-256 verified, engine installed); her wallet is generated on the owner's own machine at first run — no address or key rides in any package or chat. The fund's 1% stands UNARMED: she mines 100% to the owner, and her panel says so. No hashrate or share numbers exist yet; none are claimed.

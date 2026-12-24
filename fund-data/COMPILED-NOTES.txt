@@ -1,0 +1,266 @@
+THE CAPTAIN'S COMPILED NOTES — AARPO INJECTION FUND
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+CREDITS.txt in this folder.
+
+Compiled from:
+  - DESIGN.txt
+  - FIRST-INSTALL.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: DESIGN.txt
+--------------------------------------------------------------------
+
+================================================================================
+AARPO INJECTION FUND - DESIGN RECORD
+Captain Rick's order, Dec 23, 2026: "Build it design it and that's the
+AARPO injection fund." The miner IS the fund.
+Research and design completed Dec 23, 2026; built the same day.
+================================================================================
+
+WHAT SHE IS
+--------------------------------------------------------------------------------
+Our own miner program: an AARPOTECH panel and controller (house code, Python
+stdlib) over a license-checked free hashing engine (XMRig). She mines Monero
+(RandomX - the coin designed for ordinary CPUs). The money road converts her
+earnings to Bitcoin, landing in the owner's Cash App (primary - the Captain's
+Cash App already carries a Bitcoin account) or PayPal (second road).
+
+Bitcoin itself is NOT mined by this program, and the reason is stated plain:
+Bitcoin mining is owned by warehouse ASIC machines; a home computer's share
+of Bitcoin's hashrate would never reach a payout. Any program claiming to
+mine Bitcoin on a phone or PC and pay out to PayPal is faking its numbers or
+paying a cut of ad revenue. This fund fakes nothing: every figure on her
+panel is the pool's or the engine's real number, or it reads as a dash.
+
+She mines ONLY on machines whose owner knowingly installed her. There is no
+hidden mode, no remote mode, no mining on anyone else's machine, ever.
+
+THE ENGINE
+--------------------------------------------------------------------------------
+XMRig 6.27.0, GPLv3 (verified at build time against the SHA256SUMS file
+published inside its own release tarball: xmrig binary OK, config OK;
+tarball sha256 1357440946eff0ee02042473c2da96b0543f88ba4e45d9abde62ec7eb428ccdb).
+No better-licensed RandomX engine of comparable standing was found (the
+known forks are also GPLv3). GPLv3 means its source ships with it - which
+fits the house code rule: code rides inside the program, readable. Our code
+carries the AARPOTECH license; the engine keeps its own notice and license
+text, both riding in this package.
+
+XMRig's built-in dev donate is 1% (one minute in a hundred mines for the
+engine's makers). It is set OPENLY in our config (donate-level: 1, the
+engine's own default - we did not raise it) and named on the panel's
+Settings screen. Never hidden.
+
+THE POOL - MONEROOCEAN (PICKED)
+--------------------------------------------------------------------------------
+MoneroOcean: 0% PPLNS fee, minimum payout 0.003 XMR, no sign-up (the wallet
+address is the account), algo-switching. Connect: gulf.moneroocean.stream:10128.
+Rejected, with reasons:
+  - SupportXMR: 0.1 XMR minimum payout - one desktop would need roughly
+    5-6 months to reach it.
+  - P2Pool: 0% and no middleman - the sovereignty option, named here for the
+    record; it requires the owner to run their own synced Monero node, so it
+    is not the default road.
+  - HashVault: the alternate (0.9% fee, minimum adjustable to 0.001 XMR).
+Pool figures cross-checked across CoinBureau, Monerica (Dec 16, 2026),
+State of Surveillance, and Mining Scan, Dec 23, 2026.
+
+HONEST NUMBERS (ESTIMATES - LABELED, SOURCES NAMED)
+--------------------------------------------------------------------------------
+  - Monero price: ~$374 (Dec 23, 2026, CoinGecko via multiple trackers).
+  - Network: ~6.4-7.4 GH/s; emission ~440 XMR/day (0.6 XMR tail emission
+    plus fees, 720 blocks/day).
+  - A ~10 kH/s desktop: ~0.00065 XMR/day ~ $0.24/day GROSS
+    (MoneroTracker calculator, Dec 23, 2026).
+  - Mid desktop (Ryzen 5 5600, ~9.2 kH/s per XMRig's benchmark table):
+    ~$0.21/day gross.
+  - Older laptop (i5-8250U, ~1.8-2.4 kH/s): ~4-5 cents/day gross.
+  - Phone: effectively nothing (under a cent a day), paid for in heat
+    and battery.
+  - Electricity: Michigan residential ~22 cents/kWh (EIA, Oct 2026). A
+    desktop adding ~90 W burns ~$0.48/day. AT MICHIGAN RATES, ONE MACHINE
+    RUNS AT A SMALL NET LOSS ON POWER ALONE unless it was already on.
+    Stated plainly. No dressing up.
+  - First payout: MoneroOcean's 0.003 XMR minimum (~$1.12) takes one mid
+    desktop running 24/7 roughly 5 days. First dollar in Cash App: about
+    a week of 24/7 mining on one desktop, longer in practice.
+
+THE MONEY ROAD (END TO END)
+--------------------------------------------------------------------------------
+  pool (MoneroOcean) -> pays XMR to the owner's wallet
+    -> owner swaps XMR to BTC in his own accounts (Swap Road, below)
+    -> BTC to Cash App (primary: Money -> Bitcoin -> Deposit Bitcoin;
+       up to $10,000 per 7 days on-chain; THE DEPOSIT ADDRESS CHANGES
+       AFTER EVERY DEPOSIT - the payout screen takes a fresh address at
+       payout time and never stores one)
+    -> or BTC to PayPal (Finances -> crypto -> Transfer -> Receive;
+       receiving is free on PayPal's side; PayPal's minimum to send
+       crypto back out is 0.001 BTC)
+    -> sell to dollars inside Cash App or PayPal, if dollars are wanted.
+Cash App and PayPal deposit facts verified from the companies' own help
+pages, Dec 23, 2026.
+
+SWAP ROADS (NAMED, WITH THEIR FLAGS)
+--------------------------------------------------------------------------------
+  - FixedFloat: XMR both ways, ~$1 minimum, 0.5% floating / 1% fixed fee.
+    FLAGS: one comparison source says it may not serve US users; it
+    suffered breaches in 2024. Stated on the payout screen.
+  - ChangeNOW: US use requires an account + KYC under its Pro terms;
+    minimums conflict across sources (~$2 equivalent in one comparison
+    table, 0.1 XMR in another). The design and the panel both say:
+    verify at time of use.
+The payout steps are GUIDED steps the owner takes in his own accounts.
+This program makes no sign-ups and touches no one's accounts.
+
+WALLET SAFETY
+--------------------------------------------------------------------------------
+The package ships with NO wallet and NO keys. On first run, on the owner's
+own machine, the controller generates the owner's Monero wallet locally
+(house crypto code, fund_wallet.py - Keccak-256 + ed25519 + Monero base58,
+self-tested against published vectors). Keys are written to one owner-only
+file (mode 0600) in fund-data/ on that machine. They never leave it: never
+in any package, never in the repo, never in chat. The bench proof for this
+build used a clearly-labeled throwaway TEST wallet that lives only on the
+build bench and ships nowhere.
+
+THE WINDOW TREE (WINDOWS + MENUS LAW - EVERY FUNCTION HER OWN WINDOW,
+HER OWN GRAPH, HER OWN LOAD METERS, GREEN -> YELLOW -> RED)
+--------------------------------------------------------------------------------
+  INDEX
+  |- MINER ..... Hashrate / Engine / Threads
+  |- POOL ...... Connection / Earnings
+  |- WALLET .... Address / Safety
+  |- PAYOUT .... Cash App Road / PayPal Road / Swap Road
+  |- INVITE .... Mint an invitation cookie (her own window)
+  |- LOG ....... Data Log / Session (the band, the BT way)
+  '- SETTINGS .. Engine / Sound / Updates / Licenses
+Sounds: a click for every press; a space ambience behind its own switch.
+All phones + Windows + Linux, honest degradation, never a dead button.
+
+DISTRIBUTION (THE CAPTAIN'S SPECS - FLEET LAW)
+--------------------------------------------------------------------------------
+Micro-install seed. Update pieces pulled ONLY from the house (private repo
+aarpotech1/aarpo-injection-fund) by our own house updater executable
+(house_updater.py), in 1 MB micro-transfers (chunks of 1,000,000 bytes),
+paced slower on purpose, each chunk SHA-256-verified as it lands (a
+falsified piece is refused and re-fetched; a second failure aborts the
+layer). Build a layer -> verify -> purge the staging -> build the next.
+The install carries its own peak meter reading the transfer band itself
+(ping + send/receive timed both ways, the BT way). The wallet is never a
+fetched piece: it is generated on the owner's machine at first run.
+
+THE COOKIE INVITE (THE CAPTAIN, DEC 23, 18:01)
+--------------------------------------------------------------------------------
+"we do a cookie invite to the other machines." The fund carries an INVITE
+window where the owner MINTS an invitation cookie: a small file carrying
+the deal in plain words - what the fund is, what running her does, that
+she costs electricity, where the coin goes, that she can be stopped at
+any time - plus the house road to the micro-install. This is the house's
+Grok-cookie pattern, built in as a feature.
+
+THE COOKIE KNOCKS. IT DOES NOT WALK IN. Opening a cookie only shows the
+offer. Joining is the other machine's owner's own knowing act, on their
+own machine, by their own hand. Nothing auto-installs, nothing is hidden,
+nothing propagates itself.
+
+THE MODEL - RULED BY THE CAPTAIN, DEC 23, 2026 (18:07)
+--------------------------------------------------------------------------------
+The question that sat open - whether a joining machine mines into the
+fund or into its own wallet - is RULED: machines mine to their OWNER'S
+OWN wallet, and the AARPO Injection Fund takes a 1% cut: 1 minute in
+every 100 mines to the fund. The Captain's words: "One percent sounds
+better - small and easy to say yes to."
+
+The cut is a named config line in the controller (a 6000-second cycle,
+the last 60 seconds to the fund), and every switch is written to her
+data log. The fund's address is public and is read from
+fund-data/FUND-address.txt on the fund owner's machine; with no fund
+address set, the cut is not armed and the panel says so.
+
+The split is PRINTED - on the invitation cookie and on the panel's
+Settings screen - in exactly these plain words:
+
+  Of every 100 minutes your machine mines:
+  - 99 minutes mine to your own wallet.
+  - 1 minute mines to the AARPO Injection Fund - the fund's 1% cut.
+  - The engine's makers (XMRig, free software) take their own
+    built-in 1% of mining time, on all minutes.
+  Of everything your machine earns: about 98% is yours, about 1%
+  goes to the fund, about 1% goes to the engine's makers.
+  Total taken: about 2%. Every slice is named here.
+  Nothing stacks silently.
+
+(The arithmetic: the engine's 1% comes off all mining time, so the
+owner's effective share is 0.99 x 0.99 = 98.01%, the fund's is
+0.99 x 0.01 = 0.99%, the engine makers' is 1% - "about 98 / about 1 /
+about 1" is the honest plain-words form. At 400,000 desktop machines
+the fund's 1% would be on the order of $960/day - an estimate the
+Captain noted; it exists only the invitation way, under his
+no-hidden-install law.)
+
+BUSINESS SHAPE (STATED, NOT DECIDED)
+--------------------------------------------------------------------------------
+(a) The Captain's own machines only, or (b) a product - a buyer mines to
+their own wallet and AARPOTECH sells the program. Price left blank for
+the Captain. AARPOTECH accepts Bitcoin (the Captain's word, Dec 23, 2026).
+
+================================================================================
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: FIRST-INSTALL.txt
+--------------------------------------------------------------------
+
+================================================================================
+FIRST INSTALL - THE CAPTAIN'S OWN MACHINE, THE WELL-PAVED ROAD
+The first real install of the AARPO Injection Fund is the Captain's
+own machine, by the house road. These are his taps, in order.
+================================================================================
+
+THE ROAD
+  1. THE SEED. From the house repo (private, aarpotech1/aarpo-injection-fund),
+     take the micro-install seed: fund.py, fund_wallet.py,
+     house_updater.py, panel/, and update/manifest.json. That is all
+     that travels first - she is a micro install.
+  2. THE ENGINE, FROM THE HOUSE. Run:  python3 house_updater.py
+     She pulls the engine layer from the house repo only, in 1 MB
+     chunks, paced slower on purpose, each chunk SHA-256-verified as
+     it lands, with the install's own peak meter reading the band.
+     She builds the layer, verifies the whole, installs the engine,
+     and purges the staging. Nothing else is fetched from anywhere.
+  3. FIRST RUN - HIS WALLET IS BORN HERE. Run:  python3 fund.py
+     On this machine, and only here, she generates the Captain's
+     wallet into fund-data/OWNER-wallet.json (owner-only file).
+     The address prints on the screen. THIS WALLET IS THE FUND'S
+     WALLET. Paper-copy the address and the keys; the paper is the
+     backup. The keys never leave this machine.
+  4. ARM THE CUT FOR JOINING MACHINES. Copy the Captain's address -
+     the PUBLIC address only - into fund-data/FUND-address.txt.
+     From then on, every joining machine's 1 minute in 100 mines to
+     that address: home to the fund. (The address is public and safe
+     to share; the keys are neither.) The same address goes into the
+     house copy of the program when the Captain says the word, so
+     machines that join later carry it from birth.
+  5. HER PANEL. http://127.0.0.1:8737/ on this machine - check her
+     windows, her meters, her log. Mint the first real cookie from
+     her INVITE window when the Captain is ready to knock on doors.
+
+WHAT THE BENCH BUILD COULD NOT DO FOR HIM
+  The bench proof ran on labeled TEST wallets - an owner TEST wallet
+  and a fund TEST wallet - so the machinery (mining, the 1% switch,
+  the pool's acceptance) is proven end to end without ever touching
+  a real key. The Captain's real wallet does not exist until step 3
+  runs on his machine. That is deliberate, and it is the whole point
+  of the road: keys are born where they live.
+
+================================================================================
